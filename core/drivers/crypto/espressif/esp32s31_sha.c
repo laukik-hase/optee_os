@@ -56,10 +56,8 @@ struct esp32s31_sha_ctx {
 
 static struct esp32s31_sha {
 	struct io_pa_va base;
-	struct mutex lock;
 } sha = {
 	.base.pa = ESP32S31_SHA_BASE,
-	.lock = MUTEX_INITIALIZER,
 };
 
 static const struct crypto_hash_ops esp32s31_sha_ops;
@@ -90,7 +88,7 @@ static TEE_Result sha_process(struct esp32s31_sha_ctx *hctx,
 	uint32_t word = 0;
 	size_t i = 0;
 
-	mutex_lock(&sha.lock);
+	mutex_lock(&esp32s31_sha_hw_lock);
 
 	io_write32(sha.base.va + SHA_MODE, hctx->mode);
 
@@ -121,7 +119,7 @@ static TEE_Result sha_process(struct esp32s31_sha_ctx *hctx,
 		hctx->state[i] = io_read32(sha.base.va + SHA_H_MEM + i * 4);
 
 out:
-	mutex_unlock(&sha.lock);
+	mutex_unlock(&esp32s31_sha_hw_lock);
 
 	return res;
 }

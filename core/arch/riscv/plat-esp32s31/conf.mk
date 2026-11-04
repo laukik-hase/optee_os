@@ -34,6 +34,15 @@ CFG_ESP32S31_CRYPTO_DRIVER ?= y
 CFG_ESP32S31_SHA ?= y
 # AES accelerator for AES-ECB/CBC/CTR, other modes stay in software
 CFG_ESP32S31_AES ?= y
+# HMAC accelerator; the HUK is PBKDF2 over a read-protected eFuse key
+# with purpose HMAC_UP (key 4 = eFuse BLOCK_KEY4)
+CFG_ESP32S31_HMAC ?= y
+CFG_ESP32S31_HUK ?= y
+CFG_ESP32S31_HUK_HMAC_KEY_ID ?= 4
+CFG_ESP32S31_HUK_PBKDF2_ITER ?= 2048
+ifeq ($(CFG_ESP32S31_HUK),y)
+$(call force,CFG_ESP32S31_HMAC,y)
+endif
 
 # Protection flags
 $(call force,CFG_CORE_ASLR,n)
