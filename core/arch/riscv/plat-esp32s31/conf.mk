@@ -55,6 +55,15 @@ CFG_ESP32S31_FLASH_SIZE ?= 0x01000000
 CFG_ESP32S31_FLASH_STORAGE_OFFSET ?= 0x00F80000
 CFG_ESP32S31_FLASH_STORAGE_SIZE ?= 0x00080000
 
+# Secure storage: REE FS files in littlefs on that flash area. There is no
+# rollback anchor outside the flash, so a replay of the whole area is not
+# detected (documented limitation).
+CFG_REE_FS_LFS ?= y
+ifeq ($(CFG_REE_FS_LFS),y)
+$(call force,CFG_ESP32S31_FLASH,y)
+CFG_ESP32S31_REE_FS_NO_ROLLBACK_ANCHOR ?= y
+endif
+
 # Protection flags
 $(call force,CFG_CORE_ASLR,n)
 $(call force,CFG_CORE_SANITIZE_KADDRESS,n)
