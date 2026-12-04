@@ -26,7 +26,6 @@
 #define CRYPTO_RST_EN			BIT(1)
 #define CRYPTO_SEC_CLK_EN		BIT(2)
 #define CRYPTO_DS_RST_EN		BIT(11)
-#define CRYPTO_ECDSA_RST_EN		BIT(17)
 #define CRYPTO_CLK_SRC_SEL_MASK		GENMASK_32(21, 20)
 #define CRYPTO_CLK_SRC_PLL_F240M	2
 #define REF_240M_CLK_EN			BIT(8)
@@ -90,6 +89,14 @@ static TEE_Result esp32s31_crypto_init(void)
 		res = esp32s31_aes_register();
 		if (res) {
 			EMSG("AES registration failed: %#"PRIx32, res);
+			return res;
+		}
+	}
+
+	if (IS_ENABLED(CFG_ESP32S31_ECDSA)) {
+		res = esp32s31_ecdsa_register();
+		if (res) {
+			EMSG("ECDSA registration failed: %#"PRIx32, res);
 			return res;
 		}
 	}

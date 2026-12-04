@@ -17,8 +17,12 @@
 #define CRYPTO_AES_RST_EN		BIT(5)
 #define CRYPTO_SHA_CLK_EN		BIT(6)
 #define CRYPTO_SHA_RST_EN		BIT(7)
+#define CRYPTO_ECC_CLK_EN		BIT(12)
+#define CRYPTO_ECC_RST_EN		BIT(13)
 #define CRYPTO_HMAC_CLK_EN		BIT(14)
 #define CRYPTO_HMAC_RST_EN		BIT(15)
+#define CRYPTO_ECDSA_CLK_EN		BIT(16)
+#define CRYPTO_ECDSA_RST_EN		BIT(17)
 
 /* HMAC-SHA256 result size and the longest PBKDF2 salt */
 #define ESP32S31_HMAC_SIZE		32
@@ -35,6 +39,7 @@ void esp32s31_key_manager_enable(void);
 TEE_Result esp32s31_sha_register(void);
 TEE_Result esp32s31_aes_register(void);
 TEE_Result esp32s31_hmac_register(void);
+TEE_Result esp32s31_ecdsa_register(void);
 
 /* HMAC-SHA256 of @msg with eFuse key @key_id (purpose HMAC_UP) */
 TEE_Result esp32s31_hmac_calculate(uint32_t key_id, const uint8_t *msg,

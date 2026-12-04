@@ -34,6 +34,9 @@ CFG_ESP32S31_CRYPTO_DRIVER ?= y
 CFG_ESP32S31_SHA ?= y
 # AES accelerator for AES-ECB/CBC/CTR, other modes stay in software
 CFG_ESP32S31_AES ?= y
+# ECDSA accelerator for ECDSA P-192/256/384 sign and verify with software
+# keys; key generation, other curves, ECDH and SM2 stay in software
+CFG_ESP32S31_ECDSA ?= y
 # HMAC accelerator; the HUK is PBKDF2 over a read-protected eFuse key
 # with purpose HMAC_UP (key 4 = eFuse BLOCK_KEY4)
 CFG_ESP32S31_HMAC ?= y
