@@ -47,6 +47,14 @@ ifeq ($(CFG_ESP32S31_HUK),y)
 $(call force,CFG_ESP32S31_HMAC,y)
 endif
 
+# SPI flash through the BootROM API, limited to the OP-TEE storage area
+# (top 512 KiB of the flash, above the REE images). The ROM reserve stays
+# shared with the REE; the driver swaps in its own ROM state per call.
+CFG_ESP32S31_FLASH ?= y
+CFG_ESP32S31_FLASH_SIZE ?= 0x01000000
+CFG_ESP32S31_FLASH_STORAGE_OFFSET ?= 0x00F80000
+CFG_ESP32S31_FLASH_STORAGE_SIZE ?= 0x00080000
+
 # Protection flags
 $(call force,CFG_CORE_ASLR,n)
 $(call force,CFG_CORE_SANITIZE_KADDRESS,n)
