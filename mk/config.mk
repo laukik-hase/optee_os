@@ -166,6 +166,18 @@ CFG_REE_FS ?= y
 # REE FS content.
 CFG_REE_FS_HTREE_HASH_SIZE_COMPAT ?= y
 
+# CFG_REE_FS_LFS, when enabled, keeps the REE FS files in a littlefs file
+# system on storage owned by OP-TEE (the platform provides the block device,
+# see tee_fs_lfs.h) instead of passing them to tee-supplicant. The REE FS
+# hash tree still encrypts and authenticates them. TAs in secure storage
+# (tadb) talk to tee-supplicant directly and are not supported.
+CFG_REE_FS_LFS ?= n
+ifeq ($(CFG_REE_FS_LFS),y)
+$(call force,CFG_REE_FS,y)
+$(call force,CFG_LITTLEFS,y)
+$(call force,CFG_SECSTOR_TA,n,TA storage needs tee-supplicant)
+endif
+
 # RPMB file system support
 CFG_RPMB_FS ?= n
 
