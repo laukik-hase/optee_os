@@ -168,6 +168,12 @@ libdir = core/lib/zlib
 include mk/lib.mk
 endif
 
+ifeq ($(CFG_LITTLEFS),y)
+libname = littlefs
+libdir = core/lib/littlefs
+include mk/lib.mk
+endif
+
 ifeq ($(CFG_EFILIB),y)
 libname = efi
 libdir = core/lib/libefi
