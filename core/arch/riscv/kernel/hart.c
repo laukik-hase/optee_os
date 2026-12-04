@@ -51,6 +51,7 @@ static const struct {
 	{ "zihintpause", RISCV_ISA_EXT_ZIHINTPAUSE },
 	{ "zihpm", RISCV_ISA_EXT_ZIHPM },
 	{ "zawrs", RISCV_ISA_EXT_ZAWRS },
+	{ "zcb", RISCV_ISA_EXT_ZCB },
 	{ "zba", RISCV_ISA_EXT_ZBA },
 	{ "zbb", RISCV_ISA_EXT_ZBB },
 	{ "zbc", RISCV_ISA_EXT_ZBC },
@@ -484,6 +485,8 @@ static void check_build_isa(void)
 		{ RISCV_ISA_EXT_D, IS_ENABLED(CFG_RISCV_FPU), "CFG_RISCV_FPU" },
 		{ RISCV_ISA_EXT_C, IS_ENABLED(CFG_RISCV_ISA_C),
 		  "CFG_RISCV_ISA_C" },
+		{ RISCV_ISA_EXT_ZCB, IS_ENABLED(CFG_RISCV_ISA_ZCB),
+		  "CFG_RISCV_ISA_ZCB" },
 		{ RISCV_ISA_EXT_ZBB, IS_ENABLED(CFG_RISCV_ISA_ZBB),
 		  "CFG_RISCV_ISA_ZBB" },
 	};

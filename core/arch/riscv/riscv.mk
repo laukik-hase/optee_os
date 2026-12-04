@@ -129,6 +129,13 @@ endif
 ifeq ($(CFG_RISCV_ISA_ZBB),y)
 ISA_ZBB = _zbb
 endif
+# Zcb: more 16-bit encodings (byte/halfword loads and stores, zero/sign
+# extension, mul, not). It needs the C extension.
+CFG_RISCV_ISA_ZCB ?= n
+$(eval $(call cfg-depends-all,CFG_RISCV_ISA_ZCB,CFG_RISCV_ISA_C))
+ifeq ($(CFG_RISCV_ISA_ZCB),y)
+ISA_ZCB = _zcb
+endif
 # Zicbom cache-block management operations, used for the data cache range
 # maintenance in cache_helpers_rv.S. The M-mode firmware must allow them
 # from S-mode (menvcfg.CBCFE and menvcfg.CBIE), which OpenSBI does when
@@ -140,7 +147,7 @@ ISA_ZICBOM = _zicbom
 CFG_RISCV_CBOM_BLOCK_SIZE ?= 64
 endif
 
-riscv-isa = $(ISA_BASE)$(ISA_D)$(ISA_C)$(ISA_ZBB)_zicsr_zifencei$(ISA_ZICBOM)
+riscv-isa = $(ISA_BASE)$(ISA_D)$(ISA_C)$(ISA_ZBB)_zicsr_zifencei$(ISA_ZICBOM)$(ISA_ZCB)
 riscv-abi = $(ABI_BASE)$(ABI_D)
 
 CFG_WITH_VFP ?= $(CFG_RISCV_FPU)

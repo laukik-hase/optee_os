@@ -33,6 +33,8 @@ enum riscv_isa_ext {
 	RISCV_ISA_EXT_ZIHINTPAUSE,
 	RISCV_ISA_EXT_ZIHPM,
 	RISCV_ISA_EXT_ZAWRS,
+	/* Code size reduction */
+	RISCV_ISA_EXT_ZCB,
 	/* Bit manipulation */
 	RISCV_ISA_EXT_ZBA,
 	RISCV_ISA_EXT_ZBB,
